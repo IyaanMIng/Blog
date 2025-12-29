@@ -1,0 +1,360 @@
+/* GLOBAL FIXES */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: #999a9a;
+}
+
+
+/* HEADER */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+}
+
+
+
+.hamburger {
+  width: 30px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.hamburger span {
+  height: 3px;
+  background: #a20000;
+  border-radius: 2px;
+  transition: 0.3s;
+}
+
+/* Hide nav by default */
+.nav {
+  position: absolute;
+  top: 100%;
+  background: #ff9914;
+  display: none;
+  align-items: center;
+  margin-top: 4px;
+  padding-right: 5px;
+}
+
+/* Toggle nav */
+#nav-toggle:checked ~ .nav {
+  display: flex;
+}
+
+/* Animate hamburger into X */
+#nav-toggle:checked + .hamburger span:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+
+#nav-toggle:checked + .hamburger span:nth-child(2) {
+  opacity: 0;
+}
+
+#nav-toggle:checked + .hamburger span:nth-child(3) {
+  transform: rotate(-45deg) translate(6px, -6px);
+}
+
+header {
+    width: 100%;
+    background-color: #ff9914;
+    color: black;
+    padding: 5px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    border: 2px solid black;
+}
+
+header a {
+    color: black;
+    text-decoration: none;
+    margin-left: 20px;
+    font-size: larger;
+}
+
+/* CONTAINER */
+.container {
+    width: 100%;
+    padding-left: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-right: 20px;
+    font-size: 25px;
+    padding-bottom: 10px;
+}
+
+
+/* DROPDOWN */
+.dropdown {
+    position: relative;
+}
+
+.dropdown summary {
+    cursor: pointer;
+    font-weight: bold;
+    list-style: none;
+    padding-top: 50px;
+}
+
+.dropdown summary::-webkit-details-marker {
+    display: none;
+}
+
+.dropdown ul {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    list-style: none;
+    padding: 2px 0;
+    margin: 5px 0 0;
+    background-color: #ff9914;
+    border: 1px solid black;
+    min-width: 90px;
+}
+
+.dropdown li {
+    padding: 14px 18px;
+    font-size: 18px;
+}
+
+.dropdown li:hover {
+    background-color: rgba(0, 0, 0, 0.1);
+}
+
+.dropdown a {
+    text-decoration: none;
+    color: black;
+}
+
+/* IMAGE */
+
+.prop img, .prop img.small-img, .prop img.sports2 {
+  width: 100%;       /* fill the container */
+  max-width: 400px;  /* optional, limits size on large screens */
+  height: auto;
+  display: block;
+  margin: 0 auto 10px;
+}
+
+
+section {
+    font-family: monospace;
+    font-size: 15px;
+    text-align: center;
+    padding-left: 8px;
+    padding-right: 8px;
+    padding-top: 10px;
+    padding-bottom: 30px;
+}
+
+.underline {
+  position: relative;
+  display: inline-block; /* so the line matches the text width if desired */
+}
+
+.underline::after {
+  content: "";
+  display: block;
+  height: 2px;            /* thickness of the line */
+  background-color: #000;  /* line color */
+  width: 100%;            /* full width of the h5 */
+  margin-top: 16px;        /* spacing between text and line */
+}
+
+.prop, .prop1 a {
+    color: #000;
+    text-decoration: none;
+}
+
+.prop section {
+  display: block;        /* normal block layout */
+  text-align: center;    /* center everything inside */
+  padding: 0 8px 30px;   /* optional padding, adjust bottom as needed */
+}
+
+.prop1 section {
+  display: flex;      /* put items in a row */
+  flex-wrap: wrap;    /* wrap to next line if needed */
+  gap: 20px; 
+  padding-left: 90px;
+}
+
+.prop2 section {
+  display: flex;            /* flex layout */
+  flex-wrap: wrap;          /* wrap items if needed */
+  justify-content: center;  /* center items horizontally */
+  gap: 20px;                /* space between items */
+  padding-left: 80px;          /* remove left offset */
+}
+
+
+ a:hover {
+    color: #070b91;
+    
+}
+
+.dropdown summary:hover {
+    color: #070b91;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+footer {
+    width: 100%;
+    background-color: #ff9914;
+    color: #000;
+    padding: 15px 10px;    /* height is first then width*/
+    text-align: center;
+    border: 2px solid black;
+    margin-top: auto;
+}
+.food {
+  width: 280px;            /* fixed width so 5 cards can wrap */
+  max-width: 100%;         /* prevents overflow on small screens */
+  background-color: white;
+  padding: 20px 30px;
+  margin-top: 10px;
+  border-radius: 9px;
+  box-shadow: 10px 5px 5px black;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  cursor: pointer;
+}
+
+.food:hover {
+  color: #070b91;
+  transform: scale(1.05);
+  box-shadow: 15px 10px 15px black;
+}
+
+.food img {
+  width: 100% ;
+  height: auto;
+  border-radius: 9px;
+}
+
+a {
+    color: #000;            /* default black */
+    text-decoration: none;  /* remove underline */
+}
+
+a:hover {
+    color: #070b91;         /* blue on hover */
+}
+
+.checkout {
+    max-width: 400px;
+    margin: 50px auto;
+    background: #ff9914;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.checkout label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+.checkout input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+.checkout button {
+    margin-top: 20px;
+    width: 100%;
+    padding: 12px;
+    background: #111;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.checkout button:hover {
+    background: #444;
+}
+
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    background: #111;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 5px;
+    margin-top: 10px;
+}
+
+.btn:hover {
+    background: #444;
+}
+
+
+
+/* Full-screen center alignment */
+.new {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: Arial, sans-serif;
+    background: #2874a7;
+    color: white;
+    margin: 0; /* remove default margin */
+}
+
+.message {
+    text-align: center;
+}
+
+.message h1 {
+    margin-bottom: 6px; /* small gap */
+}
+
+.message p {
+    margin-top: 0;
+}
+
+@media (max-width: 600px) {
+  header {
+    padding: 5px 10px;  /* smaller padding for small screens */
+  }
+
+  .container {
+    justify-content: center !important; /* force centering */
+    padding-left: 10px;
+    padding-right: 10px;
+    flex-wrap: wrap;                    /* allow wrapping if multiple boxes */
+  }
+
+  .food {
+    width: 90%;          /* make the boxes almost full width on small screens */
+    max-width: none;     /* remove the 280px cap */
+    margin: 10px auto;   /* center each box */
+    margin-right: 80px;
+  }
+}
